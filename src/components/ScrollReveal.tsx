@@ -19,13 +19,6 @@ const directionMap = {
   right: { y: 0, x: -60 },
 };
 
-const reducedDirectionMap = {
-  up: { y: 10, x: 0 },
-  down: { y: -10, x: 0 },
-  left: { y: 0, x: 10 },
-  right: { y: 0, x: -10 },
-};
-
 export default function ScrollReveal({
   children,
   direction = 'up',
@@ -38,8 +31,10 @@ export default function ScrollReveal({
   const isInView = useInView(ref, { once, margin: '200px' });
   const prefersReduced = useReducedMotion();
 
-  const { x, y } = (prefersReduced ? reducedDirectionMap : directionMap)[direction];
-  const actualDuration = prefersReduced ? Math.min(duration, 0.3) : duration;
+  // The starting position must match the server's render, so reduced motion
+  // only changes the timing: content appears without sliding.
+  const { x, y } = directionMap[direction];
+  const actualDuration = prefersReduced ? 0 : duration;
   const actualDelay = prefersReduced ? 0 : delay;
 
   return (

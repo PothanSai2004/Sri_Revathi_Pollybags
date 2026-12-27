@@ -43,7 +43,7 @@ All business contact details live in environment variables — see `.env.local.e
 │  ├─ app/                 # Routes (server components) + metadata per page
 │  │  ├─ api/contact/      # POST /api/contact – validation, honeypot, rate limit, email via Resend
 │  │  ├─ sitemap.ts, robots.ts, not-found.tsx
-│  │  └─ about/ products/ manufacturing/ gallery/ contact/
+│  │  └─ about/ products/ manufacturing/ contact/
 │  ├─ components/          # UI; only interactive pieces are client components
 │  ├─ data/testimonials.ts # Real client testimonials (section hidden while empty)
 │  └─ lib/
@@ -57,7 +57,7 @@ All business contact details live in environment variables — see `.env.local.e
 
 - [ ] Fill in real contact details and social links in `.env.local` (and in your hosting provider's env settings).
 - [ ] Set up Resend and the three contact-form variables; send a test enquiry.
-- [ ] Replace the **AI-generated placeholder images** in `public/images/` with real photos, then set `USING_PLACEHOLDER_IMAGES = false` in `src/lib/site.ts`.
+- [ ] Replace the **AI-generated placeholder images** in `public/images/` with real photos.
 - [ ] Add a real founder photo on the About page (currently a monogram card).
 - [ ] Add real, permitted client testimonials to `src/data/testimonials.ts`.
 - [ ] Confirm the headline figures in `src/lib/site.ts` (`stats`) and the founder quote on the About page.

@@ -30,7 +30,8 @@ export default function AnimatedCounter({
   const isInView = useInView(ref, { once: true, margin: '200px' });
   const prefersReduced = useReducedMotion();
   const shouldCount = animate && !prefersReduced;
-  const [count, setCount] = useState(shouldCount ? 0 : end);
+  // Must match the server's first render, which can't know the motion preference.
+  const [count, setCount] = useState(animate ? 0 : end);
 
   useEffect(() => {
     if (!shouldCount) {

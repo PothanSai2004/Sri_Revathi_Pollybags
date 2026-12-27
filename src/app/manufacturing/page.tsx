@@ -1,21 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import {
-  Package,
-  ClipboardCheck,
-  Factory,
-  Scissors,
-  Printer,
-  Zap,
-  CheckCircle2,
-  PackageCheck,
-  Truck,
-  Cog,
-  Users,
-  Award,
-  Globe,
-} from 'lucide-react';
+import { Package, ClipboardCheck, Factory, CheckCircle2, Cog, Users, Award, Globe } from 'lucide-react';
 import PageHero from '@/components/PageHero';
+import ProcessFlow from '@/components/ProcessFlow';
 import ScrollReveal from '@/components/ScrollReveal';
 import SectionHeading from '@/components/SectionHeading';
 import AnimatedCounter from '@/components/AnimatedCounter';
@@ -26,72 +13,6 @@ export const metadata: Metadata = {
   description: 'Explore our state-of-the-art manufacturing facility in Chittoor. Learn about our 9-step production process, machinery, and quality assurance standards.',
   keywords: ['PP bags manufacturing process', 'packaging factory Chittoor', 'bag manufacturing facility', 'quality assurance packaging'],
 };
-
-const processSteps = [
-  {
-    step: 1,
-    title: 'Raw Material Procurement',
-    desc: 'We source premium-grade polypropylene granules and materials from certified suppliers, ensuring the foundation of quality starts at the very beginning.',
-    icon: Package,
-    color: 'from-blue-500 to-blue-600',
-  },
-  {
-    step: 2,
-    title: 'Fabric Roll Inspection',
-    desc: 'Every incoming fabric roll undergoes thorough quality inspection for weave consistency, tensile strength, and material integrity.',
-    icon: ClipboardCheck,
-    color: 'from-cyan-500 to-cyan-600',
-  },
-  {
-    step: 3,
-    title: 'Fabric Preparation',
-    desc: 'The inspected fabric is prepared for cutting through alignment, cleaning, and conditioning processes to ensure optimal processing.',
-    icon: Factory,
-    color: 'from-teal-500 to-teal-600',
-  },
-  {
-    step: 4,
-    title: 'Precision Cutting',
-    desc: 'Automated fabric cutting machines cut the material to exact specifications with millimeter precision, minimizing waste and maximizing consistency.',
-    icon: Scissors,
-    color: 'from-emerald-500 to-emerald-600',
-  },
-  {
-    step: 5,
-    title: 'Printing Operations',
-    desc: 'Our multi-color printing machines produce vibrant, fade-resistant prints with sharp brand logos and custom designs on each bag.',
-    icon: Printer,
-    color: 'from-orange-500 to-orange-600',
-  },
-  {
-    step: 6,
-    title: 'Stitching Process',
-    desc: 'High-precision stitching machines create durable seams that can withstand heavy loads, ensuring every bag performs reliably.',
-    icon: Zap,
-    color: 'from-amber-500 to-amber-600',
-  },
-  {
-    step: 7,
-    title: 'Quality Assurance',
-    desc: 'Rigorous multi-point quality checks including tensile testing, visual inspection, and dimensional accuracy verification.',
-    icon: CheckCircle2,
-    color: 'from-green-500 to-green-600',
-  },
-  {
-    step: 8,
-    title: 'Packaging',
-    desc: 'Finished bags are carefully counted, bundled, and packaged to prevent damage during transportation and storage.',
-    icon: PackageCheck,
-    color: 'from-violet-500 to-violet-600',
-  },
-  {
-    step: 9,
-    title: 'Dispatch',
-    desc: 'Timely dispatch to clients across Andhra Pradesh, Tamil Nadu, and Karnataka with reliable logistics partners.',
-    icon: Truck,
-    color: 'from-rose-500 to-rose-600',
-  },
-];
 
 const machinery = [
   {
@@ -134,38 +55,7 @@ export default function ManufacturingPage() {
             description="Every bag goes through our meticulous 9-step manufacturing process, ensuring the highest quality at every stage."
           />
 
-          <div className="space-y-6">
-            {processSteps.map((step, i) => (
-              <ScrollReveal key={step.step} delay={i * 0.05}>
-                <div className="group card-hover bg-white rounded-2xl border border-neutral-100 overflow-hidden">
-                  <div className="flex flex-col md:flex-row items-start md:items-center gap-6 p-6 md:p-8">
-                    {/* Step Number */}
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}>
-                      <span className="text-white font-bold text-2xl font-heading">{step.step}</span>
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <step.icon className="w-5 h-5 text-neutral-400" />
-                        <h3 className="text-xl font-bold font-heading text-neutral-900">{step.title}</h3>
-                      </div>
-                      <p className="text-neutral-600 text-sm leading-relaxed">{step.desc}</p>
-                    </div>
-
-                    {/* Arrow */}
-                    {i < processSteps.length - 1 && (
-                      <div className="hidden lg:block text-neutral-300">
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          <ProcessFlow />
         </div>
       </section>
 

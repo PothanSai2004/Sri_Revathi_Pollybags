@@ -51,6 +51,11 @@ body {
   font-family: var(--font-body);
 }
 
+/* Slide-in animations start off-screen; don't let them widen the page. */
+main {
+  overflow-x: clip;
+}
+
 /* ===== Custom Utility Classes ===== */
 
 /* Glassmorphic nav background */
@@ -94,36 +99,6 @@ body {
 }
 .magnetic-btn:active {
   transform: translateY(0);
-}
-
-/* Gallery masonry grid */
-.masonry-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
-}
-@media (min-width: 640px) {
-  .masonry-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-}
-@media (min-width: 1024px) {
-  .masonry-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Lightbox overlay */
-.lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* Floating WhatsApp button */

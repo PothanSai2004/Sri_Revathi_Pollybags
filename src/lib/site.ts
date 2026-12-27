@@ -70,10 +70,3 @@ export const stats = {
 };
 
 export const yearsInBusiness = new Date().getFullYear() - site.foundingYear;
-
-/**
- * Set to false once the AI-generated placeholder photos in /public/images
- * have been replaced with real photographs. While true, gallery images are
- * labelled "Illustrative image" so visitors aren't misled.
- */
-export const USING_PLACEHOLDER_IMAGES = true;

@@ -16,7 +16,6 @@ const footerLinks = {
   company: [
     { label: 'About Us', href: '/about' },
     { label: 'Manufacturing', href: '/manufacturing' },
-    { label: 'Gallery', href: '/gallery' },
     { label: 'Contact', href: '/contact' },
   ],
   products: [
