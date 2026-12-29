@@ -1,68 +1,143 @@
-# Sri Revathi Pollybags – Corporate Website
+<div align="center">
 
-Corporate website for **Sri Revathi Pollybags** (a subsidiary of Sri Revathi Enterprises), a PP woven bag manufacturer in Chittoor, Andhra Pradesh.
+# 🛍️ Sri Revathi Pollybags
 
-Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion** and **Lucide icons**.
+### Quality packaging, woven in Chittoor
 
-## Quick start
+The website of a PP woven bag manufacturer, where you can **watch a bag being made**, from fabric roll to customer.
 
-Requires **Node.js 18.18+** (Node 22 LTS recommended) on macOS, Windows or Linux.
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+
+<img src="docs/screenshots/home.jpg" alt="Home page" width="100%">
+
+</div>
+
+## ✨ Highlights
+
+- 🏭 **Animated production line:** a PP fabric roll is cut, printed, stitched, inspected, boxed, trucked and unpacked across nine steps.
+- 📱 **Built for every screen:** layouts for phone, tablet and desktop.
+- ✉️ **Working enquiry form:** validation, spam trap, rate limiting and email delivery.
+- 📍 **Easy to reach:** tap-to-call numbers, a pinned factory map and one-tap directions.
+- ♿ **Considerate:** keyboard friendly, with reduced-motion support and a pause button on the animation.
+- 🔎 **Search ready:** page metadata, sitemap, robots file and share image.
+
+## 👀 A closer look
+
+**The production line**
+
+<img src="docs/screenshots/flow.jpg" alt="Animated nine-step production line" width="100%">
+
+**Contact page**
+
+<img src="docs/screenshots/contact.jpg" alt="Contact page with call and quote cards" width="100%">
+
+**On a phone**
+
+<img src="docs/screenshots/mobile.jpg" alt="Home page on a phone" width="300">
+
+## 🧰 Tech stack
+
+| Area | Technology |
+|---|---|
+| Framework | [Next.js 15](https://nextjs.org) (App Router), [React 19](https://react.dev) |
+| Language | [TypeScript](https://www.typescriptlang.org) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com) |
+| Animation | [Framer Motion](https://motion.dev), hand-drawn SVG |
+| Icons | [Lucide](https://lucide.dev) |
+| Email | [Resend](https://resend.com) HTTP API |
+| Maps | Google Maps embed |
+
+## 🛠️ Tools
+
+| Purpose | Tool |
+|---|---|
+| Hosting | [Cloudflare Workers](https://workers.cloudflare.com), using the [OpenNext](https://opennext.js.org/cloudflare) adapter |
+| Continuous integration | [GitHub Actions](.github/workflows/ci.yml): lint, typecheck and build |
+| Code quality | ESLint, TypeScript compiler |
+| Package manager | npm |
+| Editor and AI pair programmer | VS Code with [Claude Code](https://claude.com/claude-code) |
+
+## ⚙️ How an enquiry travels
+
+```mermaid
+flowchart LR
+  A[Visitor fills in the form] --> B["/api/contact"]
+  B --> C{Valid and not spam?}
+  C -- No --> D[Error shown to visitor]
+  C -- Yes --> E[Resend]
+  E --> F[Owner's inbox]
+```
+
+## 🚀 Run it locally
+
+Needs **Node.js 18.18+** (22 LTS recommended).
 
 ```bash
 npm install
-cp .env.local.example .env.local   # Windows PowerShell: Copy-Item .env.local.example .env.local
-# edit .env.local with real values
-npm run dev                         # http://localhost:3000
+npm run dev        # http://localhost:3000
 ```
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Development server with hot reload |
+| `npm run dev` | Development server |
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
 
-> Windows tip: if PowerShell blocks `npm` with an execution-policy error, use `npm.cmd` instead.
+## 🔧 Configuration
 
-## Configuration (`.env.local`)
+The site runs without any configuration. To override defaults, copy `.env.local.example` to `.env.local`.
 
-All business contact details live in environment variables — see `.env.local.example` for the full list.
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | **Required to send enquiries.** Keep it secret. |
+| `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Change the recipient or sender |
+| `NEXT_PUBLIC_SITE_URL` | Address used in the sitemap and share previews |
+| `NEXT_PUBLIC_*` | Phone, WhatsApp, address, map and social links |
 
-- **Phone numbers and the map pin** are built into `src/lib/site.ts`; the `NEXT_PUBLIC_*` variables override them. The enquiry email address is never shown on the site. WhatsApp and social links stay hidden until set.
-- **Contact form** emails are sent through [Resend](https://resend.com). Only `RESEND_API_KEY` is required (on Cloudflare, add it as a secret). Without a verified domain, Resend delivers only to the address that owns the Resend account, so sign up with the contact email.
-  - No key in **development** → the message is printed in the terminal and the form says so.
-  - No key in **production** → the form says it is unavailable and shows the phone number.
-- Restart `npm run dev` after editing `.env.local`.
+Without a verified domain, Resend delivers only to the address that owns the Resend account.
 
-## Project structure
+## ☁️ Deployment
+
+Every merge into `main` deploys through Cloudflare Workers Builds.
+
+| Setting | Value |
+|---|---|
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Add `RESEND_API_KEY` under **Settings → Variables and secrets** as a **Secret**, and `NEXT_PUBLIC_*` values under **Settings → Builds**.
+
+## 🗂️ Project structure
 
 ```
-├─ public/images/          # Site images (WebP), og-image.jpg (1200×630 share image), logo.png
+├─ public/images/      Site images
 ├─ src/
-│  ├─ app/                 # Routes (server components) + metadata per page
-│  │  ├─ api/contact/      # POST /api/contact – validation, honeypot, rate limit, email via Resend
-│  │  ├─ sitemap.ts, robots.ts, not-found.tsx
-│  │  └─ about/ products/ manufacturing/ contact/
-│  ├─ components/          # UI; only interactive pieces are client components
-│  ├─ data/testimonials.ts # Real client testimonials (section hidden while empty)
-│  └─ lib/
-│     ├─ site.ts           # Single source of truth: business details, stats, env config
-│     └─ contact-schema.ts # Shared form validation (browser + server)
-├─ docs/implementation_plan.md
-└─ .github/workflows/ci.yml  # lint + typecheck + build on every push/PR
+│  ├─ app/             Pages and the /api/contact route
+│  ├─ components/      UI, including the animated production line
+│  ├─ data/            Testimonials (section hidden while empty)
+│  └─ lib/             Business details and form validation
+├─ docs/               Plan and screenshots
+└─ .github/workflows/  CI
 ```
 
-## Before going live — owner checklist
+## 📝 Still to do
 
-- [ ] Fill in real contact details and social links in `.env.local` (and in your hosting provider's env settings).
-- [ ] Set up Resend and the three contact-form variables; send a test enquiry.
-- [ ] Replace the **AI-generated placeholder images** in `public/images/` with real photos.
-- [ ] Add a real founder photo on the About page (currently a monogram card).
-- [ ] Add real, permitted client testimonials to `src/data/testimonials.ts`.
-- [ ] Confirm the headline figures in `src/lib/site.ts` (`stats`) and the founder quote on the About page.
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain.
+- [ ] Replace the AI-generated placeholder images with real photos
+- [ ] Add a founder photo and genuine client testimonials
+- [ ] Confirm the headline figures in `src/lib/site.ts`
+- [ ] Connect a custom domain
 
-## Deployment
+---
 
-Works on any Next.js host (Vercel, Netlify, a Node server). Set the same environment variables there. The contact form's rate limit is in-memory per server instance; for multi-instance hosting, swap it for a shared store (e.g. Upstash Redis).
+<div align="center">
+
+**Sri Revathi Pollybags**, a subsidiary of Sri Revathi Enterprises · Chittoor, Andhra Pradesh
+
+</div>
