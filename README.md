@@ -127,13 +127,6 @@ Add `RESEND_API_KEY` under **Settings → Variables and secrets** as a **Secret*
 └─ .github/workflows/  CI
 ```
 
-## 📝 Still to do
-
-- [ ] Replace the AI-generated placeholder images with real photos
-- [ ] Add a founder photo and genuine client testimonials
-- [ ] Confirm the headline figures in `src/lib/site.ts`
-- [ ] Connect a custom domain
-
 ---
 
 <div align="center">
