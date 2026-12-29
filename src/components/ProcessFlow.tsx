@@ -304,7 +304,7 @@ export default function ProcessFlow() {
                 href="/contact"
                 className="magnetic-btn inline-flex items-center gap-2 rounded-full bg-secondary-500 px-7 py-3 font-semibold text-white hover:bg-secondary-600"
               >
-                Request a Quote
+                Contact Us
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </div>

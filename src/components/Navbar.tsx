@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronRight } from 'lucide-react';
+import { QUOTE_HREF } from '@/lib/site';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -82,19 +83,19 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'glass shadow-lg shadow-primary-900/5 py-3'
+            ? 'bg-white shadow-lg shadow-primary-900/5 py-3'
             : 'bg-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
               <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-primary-900 to-secondary-500 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
                 <span className="text-white font-bold text-lg md:text-xl font-heading">SR</span>
               </div>
-              <div className="hidden sm:block">
-                <div className={`font-heading font-bold text-base md:text-lg leading-tight transition-colors duration-300 ${
+              <div className="hidden min-[360px]:block">
+                <div className={`font-heading font-bold text-sm sm:text-base md:text-lg leading-tight whitespace-nowrap transition-colors duration-300 ${
                   scrolled ? 'text-primary-900' : 'text-white'
                 }`}>
                   Sri Revathi
@@ -135,17 +136,17 @@ export default function Navbar() {
             </div>
 
             {/* CTA + Mobile Toggle */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 sm:gap-3">
               <Link
-                href="/contact"
-                className={`hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
+                href={QUOTE_HREF}
+                className={`inline-flex items-center gap-2 whitespace-nowrap px-3 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-semibold rounded-full transition-all duration-300 ${
                   scrolled
                     ? 'bg-primary-900 text-white hover:bg-primary-800 shadow-lg shadow-primary-900/20'
                     : 'bg-white text-primary-900 hover:bg-white/90 shadow-lg shadow-black/10'
                 }`}
               >
                 Get a Quote
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="hidden sm:block w-4 h-4" />
               </Link>
               <button
                 ref={openButtonRef}
@@ -241,11 +242,11 @@ export default function Navbar() {
                   className="mt-8"
                 >
                   <Link
-                    href="/contact"
+                    href={QUOTE_HREF}
                     onClick={() => setMobileOpen(false)}
                     className="block w-full text-center px-6 py-3 bg-gradient-to-r from-primary-900 to-primary-800 text-white font-semibold rounded-xl hover:shadow-lg transition-all"
                   >
-                    Request a Quote
+                    Get a Quote
                   </Link>
                 </motion.div>
               </div>

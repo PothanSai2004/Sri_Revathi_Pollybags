@@ -2,9 +2,8 @@
  * Single source of truth for business details shown across the site.
  *
  * Contact and social values come from NEXT_PUBLIC_* environment variables
- * (see .env.local.example). There are deliberately NO fake fallbacks: if a
- * value is not configured, the UI hides that item instead of showing a
- * placeholder number or link.
+ * (see .env.local.example). Phone and email have the owner's real details as
+ * defaults; anything else that is not configured is hidden.
  */
 
 const clean = (v: string | undefined) => {
@@ -27,13 +26,28 @@ export const site = {
   businessHours: { weekdays: 'Monday - Saturday', hours: '9:00 AM - 6:00 PM', closed: 'Sunday' },
 } as const;
 
+/** Owner's public contact details. The environment variables override them if set. */
+const DEFAULT_PHONES = ['+91 94933 70318', '+91 79893 57546'];
+export const DEFAULT_EMAIL = 'pothansaithummala@gmail.com';
+
+const envPhone = clean(process.env.NEXT_PUBLIC_PHONE);
+const phones = envPhone ? [envPhone] : DEFAULT_PHONES;
+
 export const contact = {
-  phone: clean(process.env.NEXT_PUBLIC_PHONE),
+  phones,
   whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP),
-  email: clean(process.env.NEXT_PUBLIC_EMAIL),
+  email: clean(process.env.NEXT_PUBLIC_EMAIL) ?? DEFAULT_EMAIL,
   address: clean(process.env.NEXT_PUBLIC_ADDRESS),
   mapsEmbedUrl: clean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL),
 };
+
+export const telHref = (phone: string) => `tel:${phone.replace(/[^+0-9]/g, '')}`;
+
+export const mailtoHref = (subject: string, body: string) =>
+  `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/** Where the "Get a Quote" buttons land. */
+export const QUOTE_HREF = '/contact#reach-us';
 
 export const social = {
   facebook: clean(process.env.NEXT_PUBLIC_FACEBOOK_URL),
@@ -41,9 +55,6 @@ export const social = {
   linkedin: clean(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   twitter: clean(process.env.NEXT_PUBLIC_TWITTER_URL),
 };
-
-/** True when no contact detail at all is configured (used for a dev-only warning). */
-export const contactConfigured = Boolean(contact.phone || contact.email || contact.whatsapp);
 
 /** Address to display: the configured one, or the city/region we know for certain. */
 export const displayAddress =

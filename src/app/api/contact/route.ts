@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
+import { DEFAULT_EMAIL } from '@/lib/site';
 import { SUBJECTS, validateContact, type ContactPayload, type SubjectKey } from '@/lib/contact-schema';
 
 /**
  * Contact form endpoint.
  *
  * Delivery uses Resend's HTTP API (https://resend.com) — no extra npm package needed.
- * Configure in .env.local (server-only, NOT NEXT_PUBLIC):
- *   RESEND_API_KEY=re_...
- *   CONTACT_TO_EMAIL=owner@yourdomain.com
- *   CONTACT_FROM_EMAIL="Website <website@yourdomain.com>"   (a sender on a domain verified in Resend)
+ * Set RESEND_API_KEY as a server-only secret (.env.local locally, a Worker secret on Cloudflare).
+ * Optional overrides:
+ *   CONTACT_TO_EMAIL    defaults to the owner's address in lib/site.ts
+ *   CONTACT_FROM_EMAIL  a sender on a domain verified in Resend; needed to deliver to other addresses
  *
  * If not configured:
  *   - development: the message is logged to the server console and the UI says so.
@@ -69,15 +70,16 @@ export async function POST(request: Request) {
   };
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL || DEFAULT_EMAIL;
+  // Resend's test sender: delivers only to the address that owns the Resend account.
+  const from = process.env.CONTACT_FROM_EMAIL || 'Sri Revathi Website <onboarding@resend.dev>';
 
-  if (!apiKey || !to || !from) {
+  if (!apiKey) {
     if (process.env.NODE_ENV !== 'production') {
       console.info('[contact] Email delivery not configured — message logged only:\n', data);
       return NextResponse.json({ ok: true, delivered: false });
     }
-    console.error('[contact] RESEND_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL not set; message not delivered.');
+    console.error('[contact] RESEND_API_KEY not set; message not delivered.');
     return NextResponse.json(
       { ok: false, error: 'Our contact form is temporarily unavailable.' },
       { status: 503 },

@@ -63,7 +63,7 @@ export default function ProductsPage() {
       />
 
       {/* ===== PRODUCT CATEGORIES ===== */}
-      <section id="range" className="scroll-mt-24 py-20 md:py-28 bg-white">
+      <section id="range" className="scroll-mt-24 py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Product Range"
@@ -98,7 +98,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ===== CUSTOMIZATION OPTIONS ===== */}
-      <section id="custom" className="scroll-mt-24 py-20 md:py-28 bg-neutral-50">
+      <section id="custom" className="scroll-mt-24 py-14 md:py-28 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Customization"
@@ -106,15 +106,15 @@ export default function ProductsPage() {
             description="Every business has unique packaging requirements. We offer comprehensive customization options to match your exact specifications."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {customizationOptions.map((option, i) => (
               <ScrollReveal key={option.title} delay={i * 0.08}>
-                <div className="card-hover group bg-white rounded-2xl p-8 border border-neutral-100 text-center h-full">
+                <div className="card-hover group bg-white rounded-2xl px-2 py-5 sm:p-8 border border-neutral-100 text-center h-full break-words">
                   <div className="w-14 h-14 rounded-xl bg-secondary-50 group-hover:bg-secondary-500 flex items-center justify-center mx-auto mb-6 transition-colors duration-300">
                     <option.icon className="w-7 h-7 text-secondary-500 group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="text-lg font-bold font-heading text-neutral-900 mb-2">{option.title}</h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed">{option.desc}</p>
+                  <h3 className="text-sm sm:text-lg font-bold font-heading text-neutral-900 mb-2">{option.title}</h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">{option.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -123,7 +123,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ===== PRODUCT SHOWCASE ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <ScrollReveal direction="right">
@@ -172,7 +172,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ===== BULK ORDER CTA ===== */}
-      <section className="py-20 md:py-28 bg-gradient-to-r from-primary-900 via-primary-800 to-primary-900 text-white relative overflow-hidden">
+      <section className="py-14 md:py-28 bg-gradient-to-r from-primary-900 via-primary-800 to-primary-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
@@ -193,7 +193,7 @@ export default function ProductsPage() {
               href="/contact"
               className="magnetic-btn inline-flex items-center gap-2 px-8 py-4 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold rounded-full transition-all duration-300 shadow-lg shadow-secondary-500/30"
             >
-              Request Bulk Quote
+              Contact Us for Bulk Orders
               <ArrowRight className="w-5 h-5" />
             </Link>
           </ScrollReveal>

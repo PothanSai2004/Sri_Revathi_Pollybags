@@ -84,7 +84,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== ABOUT PREVIEW ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <ScrollReveal direction="right">
@@ -146,7 +146,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== PRODUCTS ===== */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-14 md:py-28 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Our Products"
@@ -154,14 +154,14 @@ export default function HomePage() {
             description="We manufacture a comprehensive range of polypropylene woven bags tailored to meet diverse industrial and commercial packaging needs."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
             {products.map((product, i) => (
               <ScrollReveal key={product.name} delay={i * 0.1}>
-                <div className="card-hover group bg-white rounded-2xl p-8 border border-neutral-100 h-full">
+                <div className="card-hover group bg-white rounded-2xl p-4 sm:p-8 border border-neutral-100 h-full">
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary-50 to-primary-100 flex items-center justify-center mb-6 group-hover:from-primary-900 group-hover:to-primary-800 transition-all duration-500">
                     <product.icon className="w-7 h-7 text-primary-900 group-hover:text-white transition-colors duration-500" />
                   </div>
-                  <h3 className="text-xl font-bold font-heading text-neutral-900 mb-3">{product.name}</h3>
+                  <h3 className="text-base sm:text-xl font-bold font-heading text-neutral-900 mb-2 sm:mb-3">{product.name}</h3>
                   <p className="text-neutral-600 text-sm leading-relaxed">{product.desc}</p>
                 </div>
               </ScrollReveal>
@@ -181,7 +181,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== MANUFACTURING PROCESS ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Our Process"
@@ -193,15 +193,15 @@ export default function HomePage() {
             {/* Timeline Line (desktop) */}
             <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-200 via-primary-400 to-secondary-400 -translate-y-1/2" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
               {processSteps.map((step, i) => (
                 <ScrollReveal key={step.step} delay={i * 0.08}>
-                  <div className="relative card-hover bg-white rounded-2xl p-6 border border-neutral-100 group text-center">
+                  <div className="relative card-hover h-full bg-white rounded-2xl px-2 py-4 sm:p-6 border border-neutral-100 group text-center break-words">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary-900 to-primary-700 flex items-center justify-center text-white font-bold font-heading text-lg mx-auto mb-4 group-hover:scale-110 transition-transform">
                       {step.step}
                     </div>
                     <step.icon className="w-8 h-8 text-secondary-500 mx-auto mb-3" />
-                    <h3 className="text-lg font-bold font-heading text-neutral-900 mb-2">{step.title}</h3>
+                    <h3 className="text-sm sm:text-lg font-bold font-heading text-neutral-900 mb-2">{step.title}</h3>
                     <p className="text-sm text-neutral-600">{step.desc}</p>
                   </div>
                 </ScrollReveal>
@@ -222,7 +222,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== WHY CHOOSE US ===== */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-14 md:py-28 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Why Choose Us"
@@ -230,10 +230,10 @@ export default function HomePage() {
             description="With a commitment to quality, innovation, and customer satisfaction, we deliver packaging solutions that exceed expectations."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-5">
             {whyChooseUs.map((item, i) => (
               <ScrollReveal key={item.title} delay={i * 0.06}>
-                <div className="card-hover group bg-white rounded-xl p-5 border border-neutral-100 text-center h-full">
+                <div className="card-hover group bg-white rounded-xl px-2 py-5 sm:p-5 border border-neutral-100 text-center h-full break-words">
                   <div className="w-12 h-12 rounded-xl bg-primary-50 group-hover:bg-primary-900 flex items-center justify-center mx-auto mb-4 transition-colors duration-300">
                     <item.icon className="w-6 h-6 text-primary-900 group-hover:text-white transition-colors duration-300" />
                   </div>
@@ -247,7 +247,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== WOMEN EMPOWERMENT ===== */}
-      <section className="py-20 md:py-28 bg-white overflow-hidden">
+      <section className="py-14 md:py-28 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <ScrollReveal direction="right" className="order-2 lg:order-1">
@@ -321,7 +321,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== SUSTAINABILITY ===== */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white">
+      <section className="py-14 md:py-28 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Sustainability"
@@ -353,7 +353,7 @@ export default function HomePage() {
 
       {/* ===== TESTIMONIALS (shown only once real ones are added in src/data/testimonials.ts) ===== */}
       {testimonials.length > 0 && (
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-14 md:py-28 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Testimonials"
@@ -386,7 +386,7 @@ export default function HomePage() {
       )}
 
       {/* ===== FINAL CTA ===== */}
-      <section className="py-20 md:py-28 bg-gradient-to-r from-primary-900 via-primary-800 to-primary-900 text-white relative overflow-hidden">
+      <section className="py-14 md:py-28 bg-gradient-to-r from-primary-900 via-primary-800 to-primary-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
@@ -409,7 +409,7 @@ export default function HomePage() {
                 href="/contact"
                 className="magnetic-btn inline-flex items-center gap-2 px-8 py-4 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold rounded-full transition-all duration-300 shadow-lg shadow-secondary-500/30"
               >
-                Request a Quote
+                Contact Us
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Mail, CheckCircle2 } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import ContactForm from '@/components/ContactForm';
-import { contact, displayAddress, mapsEmbedUrl, site } from '@/lib/site';
+import { contact, displayAddress, mailtoHref, mapsEmbedUrl, site, telHref } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -11,40 +11,19 @@ export const metadata: Metadata = {
   keywords: ['contact PP bags manufacturer', 'packaging supplier Chittoor', 'PP bags bulk order inquiry'],
 };
 
-export default function ContactPage() {
-  const hoursText = `Mon - Sat: ${site.businessHours.hours}`;
-  const contactInfo = [
-    contact.phone && {
-      icon: Phone,
-      title: 'Phone',
-      value: contact.phone,
-      href: `tel:${contact.phone}`,
-      color: 'from-blue-500 to-blue-600',
-    },
-    contact.email && {
-      icon: Mail,
-      title: 'Email',
-      value: contact.email,
-      href: `mailto:${contact.email}`,
-      color: 'from-purple-500 to-purple-600',
-    },
-    {
-      icon: MapPin,
-      title: 'Address',
-      value: displayAddress,
-      href: '#map',
-      color: 'from-emerald-500 to-emerald-600',
-    },
-    {
-      icon: Clock,
-      title: 'Business Hours',
-      value: hoursText,
-      href: undefined,
-      color: 'from-orange-500 to-orange-600',
-    },
-  ].filter(Boolean) as { icon: typeof Phone; title: string; value: string; href?: string; color: string }[];
+const quoteChecklist = [
+  'Bag type (rice, cement, fertilizer, laminated, shopping...)',
+  'Size and weight capacity',
+  'Quantity needed',
+  'Printing: number of colours and your logo',
+  'Delivery location and date',
+];
 
-  const cols = contactInfo.length === 4 ? 'lg:grid-cols-4' : contactInfo.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
+export default function ContactPage() {
+  const quoteMail = mailtoHref(
+    'Quote request',
+    'Hello,\n\nI would like a quote.\n\nBag type:\nSize / capacity:\nQuantity:\nPrinting:\nDelivery location and date:\n\nName:\nPhone:\n',
+  );
 
   return (
     <>
@@ -54,31 +33,65 @@ export default function ContactPage() {
         breadcrumbs={[{ label: 'Contact' }]}
       />
 
-      {/* ===== CONTACT INFO CARDS ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`grid sm:grid-cols-2 ${cols} gap-6 mb-20`}>
-            {contactInfo.map((info, i) => (
-              <ScrollReveal key={info.title} delay={i * 0.1}>
-                {(() => {
-                  const inner = (
-                    <>
-                      <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${info.color} flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300`}>
-                        <info.icon className="w-7 h-7 text-white" aria-hidden="true" />
-                      </div>
-                      <h3 className="text-lg font-bold font-heading text-neutral-900 mb-2">{info.title}</h3>
-                      <p className="text-sm text-neutral-600 break-words">{info.value}</p>
-                    </>
-                  );
-                  const cls = 'group block bg-white rounded-2xl p-8 border border-neutral-100 text-center h-full';
-                  return info.href ? (
-                    <a href={info.href} className={`card-hover ${cls}`}>{inner}</a>
-                  ) : (
-                    <div className={cls}>{inner}</div>
-                  );
-                })()}
-              </ScrollReveal>
-            ))}
+          {/* ===== DIRECT CONTACT + QUOTE GUIDE ===== */}
+          <div id="reach-us" className="scroll-mt-24 grid lg:grid-cols-2 gap-6 mb-16 md:mb-20">
+            <div className="rounded-2xl bg-gradient-to-br from-primary-900 to-primary-950 p-6 md:p-10 text-white">
+              <h2 className="text-2xl md:text-3xl font-bold font-heading mb-6">Talk to us directly</h2>
+              <dl className="space-y-5">
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Call</dt>
+                  {contact.phones.map((phone) => (
+                    <dd key={phone}>
+                      <a href={telHref(phone)} className="inline-block py-1 text-lg font-semibold hover:text-secondary-400">
+                        {phone}
+                      </a>
+                    </dd>
+                  ))}
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Email</dt>
+                  <dd>
+                    <a href={`mailto:${contact.email}`} className="break-all py-1 text-base md:text-lg font-semibold hover:text-secondary-400">
+                      {contact.email}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Visit</dt>
+                  <dd>
+                    <a href="#map" className="hover:text-secondary-400">{displayAddress}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Business hours</dt>
+                  <dd>
+                    {site.businessHours.weekdays}, {site.businessHours.hours} ({site.businessHours.closed} closed)
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50 p-6 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-bold font-heading text-neutral-900 mb-3">Get a quick quote</h2>
+              <p className="text-neutral-600 mb-6">Tell us these details so we can price your order:</p>
+              <ul className="space-y-3 mb-8">
+                {quoteChecklist.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-neutral-700">
+                    <CheckCircle2 className="w-5 h-5 shrink-0 text-secondary-500" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={quoteMail}
+                className="mt-auto inline-flex w-full sm:w-auto sm:self-start items-center justify-center gap-2 rounded-full bg-secondary-500 px-8 py-3.5 font-semibold text-white hover:bg-secondary-600"
+              >
+                <Mail className="w-5 h-5" aria-hidden="true" />
+                Email us your requirements
+              </a>
+            </div>
           </div>
 
           {/* ===== CONTACT FORM + MAP ===== */}
@@ -126,19 +139,6 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <div className="mt-6 bg-neutral-50 rounded-xl p-6 border border-neutral-100">
-                  <h3 className="font-bold font-heading text-neutral-900 mb-3">Business Hours</h3>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between text-neutral-600">
-                      <span>{site.businessHours.weekdays}</span>
-                      <span className="font-medium text-neutral-900">{site.businessHours.hours}</span>
-                    </div>
-                    <div className="flex justify-between text-neutral-600">
-                      <span>{site.businessHours.closed}</span>
-                      <span className="font-medium text-red-500">Closed</span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </ScrollReveal>
           </div>

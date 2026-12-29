@@ -4,7 +4,6 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppCTA from '@/components/WhatsAppCTA';
-import DevConfigBanner from '@/components/DevConfigBanner';
 import { SITE_URL, site, displayAddress, social } from '@/lib/site';
 
 const montserrat = Montserrat({
@@ -115,7 +114,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <DevConfigBanner />
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
