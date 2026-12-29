@@ -29,10 +29,10 @@ npm run dev                         # http://localhost:3000
 
 All business contact details live in environment variables — see `.env.local.example` for the full list.
 
-- **Phone and email** have the owner's details built into `src/lib/site.ts`; the `NEXT_PUBLIC_*` variables override them. WhatsApp and social links stay hidden until set.
+- **Phone numbers and the map pin** are built into `src/lib/site.ts`; the `NEXT_PUBLIC_*` variables override them. The enquiry email address is never shown on the site. WhatsApp and social links stay hidden until set.
 - **Contact form** emails are sent through [Resend](https://resend.com). Only `RESEND_API_KEY` is required (on Cloudflare, add it as a secret). Without a verified domain, Resend delivers only to the address that owns the Resend account, so sign up with the contact email.
   - No key in **development** → the message is printed in the terminal and the form says so.
-  - No key in **production** → the form says it is unavailable and offers to send the same message from the visitor's email app.
+  - No key in **production** → the form says it is unavailable and shows the phone number.
 - Restart `npm run dev` after editing `.env.local`.
 
 ## Project structure

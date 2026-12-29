@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { Mail, CheckCircle2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Layers, MapPin, Package, Palette, Phone, Ruler, Truck } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import ContactForm from '@/components/ContactForm';
-import { contact, displayAddress, mailtoHref, mapsEmbedUrl, site, telHref } from '@/lib/site';
+import { contact, displayAddress, mapsEmbedUrl, site, telHref, DIRECTIONS_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -12,19 +12,16 @@ export const metadata: Metadata = {
 };
 
 const quoteChecklist = [
-  'Bag type (rice, cement, fertilizer, laminated, shopping...)',
-  'Size and weight capacity',
-  'Quantity needed',
-  'Printing: number of colours and your logo',
-  'Delivery location and date',
+  { icon: Package, label: 'Bag type', hint: 'Rice, cement, fertilizer...' },
+  { icon: Ruler, label: 'Size', hint: 'Dimensions and weight' },
+  { icon: Layers, label: 'Quantity', hint: 'How many bags' },
+  { icon: Palette, label: 'Printing', hint: 'Colours and your logo' },
+  { icon: Truck, label: 'Delivery', hint: 'Where and by when' },
 ];
 
-export default function ContactPage() {
-  const quoteMail = mailtoHref(
-    'Quote request',
-    'Hello,\n\nI would like a quote.\n\nBag type:\nSize / capacity:\nQuantity:\nPrinting:\nDelivery location and date:\n\nName:\nPhone:\n',
-  );
+const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+export default function ContactPage() {
   return (
     <>
       <PageHero
@@ -37,59 +34,97 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ===== DIRECT CONTACT + QUOTE GUIDE ===== */}
           <div id="reach-us" className="scroll-mt-24 grid lg:grid-cols-2 gap-6 mb-16 md:mb-20">
-            <div className="rounded-2xl bg-gradient-to-br from-primary-900 to-primary-950 p-6 md:p-10 text-white">
-              <h2 className="text-2xl md:text-3xl font-bold font-heading mb-6">Talk to us directly</h2>
-              <dl className="space-y-5">
-                <div>
-                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Call</dt>
+            {/* Call card */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 via-primary-900 to-primary-950 p-6 md:p-10 text-white shadow-2xl shadow-primary-900/25">
+              <div
+                className="absolute inset-0 opacity-10"
+                style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '26px 26px' }}
+              />
+              <div className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-secondary-500/30 blur-3xl animate-float" />
+              <div className="relative flex h-full flex-col">
+                <h2 className="text-2xl md:text-3xl font-bold font-heading mb-2">Talk to us directly</h2>
+                <p className="text-white/70 mb-6">One tap and you are speaking to our team.</p>
+
+                <div className="space-y-3">
                   {contact.phones.map((phone) => (
-                    <dd key={phone}>
-                      <a href={telHref(phone)} className="inline-block py-1 text-lg font-semibold hover:text-secondary-400">
-                        {phone}
-                      </a>
-                    </dd>
+                    <a
+                      key={phone}
+                      href={telHref(phone)}
+                      className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 transition-all hover:translate-x-1 hover:bg-white/20"
+                    >
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary-500 shadow-lg shadow-secondary-500/40">
+                        <Phone className="h-5 w-5 group-hover:rotate-12 transition-transform" aria-hidden="true" />
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-lg md:text-xl font-bold font-heading whitespace-nowrap">{phone}</span>
+                        <span className="block text-xs text-white/60">Tap to call</span>
+                      </span>
+                      <ArrowUpRight className="hidden sm:block h-5 w-5 text-white/40 group-hover:text-white" aria-hidden="true" />
+                    </a>
                   ))}
                 </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Email</dt>
-                  <dd>
-                    <a href={`mailto:${contact.email}`} className="break-all py-1 text-base md:text-lg font-semibold hover:text-secondary-400">
-                      {contact.email}
-                    </a>
-                  </dd>
+
+                <div className="mt-8">
+                  <p className="mb-3 text-sm text-white/70">
+                    Open {site.businessHours.hours}
+                  </p>
+                  <ul className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold">
+                    {week.map((day) => (
+                      <li
+                        key={day}
+                        className={`rounded-lg py-2 ${day === 'Sun' ? 'bg-white/5 text-white/40 line-through' : 'bg-white text-primary-900'}`}
+                      >
+                        {day}
+                        {day === 'Sun' && <span className="sr-only"> closed</span>}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Visit</dt>
-                  <dd>
-                    <a href="#map" className="hover:text-secondary-400">{displayAddress}</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-wider text-white/60 mb-1">Business hours</dt>
-                  <dd>
-                    {site.businessHours.weekdays}, {site.businessHours.hours} ({site.businessHours.closed} closed)
-                  </dd>
-                </div>
-              </dl>
+
+                <a
+                  href={DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-8 lg:mt-auto flex items-center gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 transition-colors hover:bg-white/20"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-primary-900">
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block font-bold font-heading">Visit our factory</span>
+                    <span className="block text-xs text-white/60">{displayAddress}</span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-white/40 group-hover:text-white" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
-            <div className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50 p-6 md:p-10">
-              <h2 className="text-2xl md:text-3xl font-bold font-heading text-neutral-900 mb-3">Get a quick quote</h2>
-              <p className="text-neutral-600 mb-6">Tell us these details so we can price your order:</p>
-              <ul className="space-y-3 mb-8">
-                {quoteChecklist.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-neutral-700">
-                    <CheckCircle2 className="w-5 h-5 shrink-0 text-secondary-500" aria-hidden="true" />
-                    {item}
+            {/* Quote card */}
+            <div className="flex flex-col rounded-3xl border border-secondary-200 bg-gradient-to-br from-secondary-50 via-white to-primary-50 p-6 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-bold font-heading text-neutral-900 mb-2">
+                Get a <span className="gradient-text">quick quote</span>
+              </h2>
+              <p className="text-neutral-600 mb-6">Keep these five things handy and we can price your order.</p>
+              <ul className="grid grid-cols-2 gap-3 mb-8">
+                {quoteChecklist.map((item, i) => (
+                  <li
+                    key={item.label}
+                    className={`card-hover rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm ${i === 4 ? 'col-span-2' : ''}`}
+                  >
+                    <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-secondary-400 to-secondary-500 text-white">
+                      <item.icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="block font-heading font-bold text-neutral-900">{item.label}</span>
+                    <span className="block text-xs text-neutral-500">{item.hint}</span>
                   </li>
                 ))}
               </ul>
               <a
-                href={quoteMail}
-                className="mt-auto inline-flex w-full sm:w-auto sm:self-start items-center justify-center gap-2 rounded-full bg-secondary-500 px-8 py-3.5 font-semibold text-white hover:bg-secondary-600"
+                href="#enquiry"
+                className="magnetic-btn mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-secondary-500 px-8 py-4 font-semibold text-white shadow-lg shadow-secondary-500/30 hover:bg-secondary-600"
               >
-                <Mail className="w-5 h-5" aria-hidden="true" />
-                Email us your requirements
+                Send your requirements
+                <ArrowDown className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -98,7 +133,7 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Form */}
             <ScrollReveal direction="right">
-              <div>
+              <div id="enquiry" className="scroll-mt-24">
                 <span className="inline-block text-sm font-semibold uppercase tracking-[0.2em] text-secondary-500 mb-3">
                   Get in Touch
                 </span>
@@ -137,6 +172,19 @@ export default function ContactPage() {
                     referrerPolicy="no-referrer-when-downgrade"
                     title="Sri Revathi Pollybags Location"
                   />
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-neutral-600">{displayAddress}</p>
+                  <a
+                    href={DIRECTIONS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"
+                  >
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                    Get directions
+                  </a>
                 </div>
 
               </div>

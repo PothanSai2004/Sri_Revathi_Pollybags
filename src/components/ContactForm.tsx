@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MessageCircle, CheckCircle2, Loader2, AlertCircle, Info } from 'lucide-react';
-import { contact, mailtoHref, telHref, whatsappUrl } from '@/lib/site';
+import { contact, telHref, whatsappUrl } from '@/lib/site';
 import { LIMITS, SUBJECTS, validateContact, type FieldErrors } from '@/lib/contact-schema';
 
 type Status =
@@ -258,17 +258,7 @@ export default function ContactForm() {
           >
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              {status.message} Your message is still here: you can{' '}
-              <a
-                className="font-semibold underline"
-                href={mailtoHref(
-                  `Website enquiry from ${form.name}`,
-                  `${form.message}\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}`,
-                )}
-              >
-                send it from your email app
-              </a>
-              , or call{' '}
+              {status.message} You can also call us on{' '}
               <a className="underline" href={telHref(contact.phones[0])}>{contact.phones[0]}</a>.
             </span>
           </motion.div>

@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { DEFAULT_EMAIL } from '@/lib/site';
 import { SUBJECTS, validateContact, type ContactPayload, type SubjectKey } from '@/lib/contact-schema';
 
 /**
@@ -8,16 +7,19 @@ import { SUBJECTS, validateContact, type ContactPayload, type SubjectKey } from 
  * Delivery uses Resend's HTTP API (https://resend.com) — no extra npm package needed.
  * Set RESEND_API_KEY as a server-only secret (.env.local locally, a Worker secret on Cloudflare).
  * Optional overrides:
- *   CONTACT_TO_EMAIL    defaults to the owner's address in lib/site.ts
+ *   CONTACT_TO_EMAIL    defaults to the owner's address below
  *   CONTACT_FROM_EMAIL  a sender on a domain verified in Resend; needed to deliver to other addresses
  *
  * If not configured:
  *   - development: the message is logged to the server console and the UI says so.
- *   - production:  503, and the UI tells the visitor to use phone/WhatsApp/email instead.
+ *   - production:  503, and the UI tells the visitor to call instead.
  * The visitor is never told a message was sent when it wasn't.
  */
 
 export const runtime = 'nodejs';
+
+// Where enquiries are delivered. Kept on the server so it is never shown on the site.
+const DEFAULT_EMAIL = 'pothansaithummala@gmail.com';
 
 // Basic in-memory rate limit: 5 submissions per IP per 10 minutes.
 // (Per server instance; use a shared store such as Upstash/Redis if you run several instances.)

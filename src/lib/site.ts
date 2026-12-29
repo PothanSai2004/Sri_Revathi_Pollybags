@@ -2,7 +2,7 @@
  * Single source of truth for business details shown across the site.
  *
  * Contact and social values come from NEXT_PUBLIC_* environment variables
- * (see .env.local.example). Phone and email have the owner's real details as
+ * (see .env.local.example). Phone numbers have the owner's real details as
  * defaults; anything else that is not configured is hidden.
  */
 
@@ -28,7 +28,6 @@ export const site = {
 
 /** Owner's public contact details. The environment variables override them if set. */
 const DEFAULT_PHONES = ['+91 94933 70318', '+91 79893 57546'];
-export const DEFAULT_EMAIL = 'pothansaithummala@gmail.com';
 
 const envPhone = clean(process.env.NEXT_PUBLIC_PHONE);
 const phones = envPhone ? [envPhone] : DEFAULT_PHONES;
@@ -36,15 +35,11 @@ const phones = envPhone ? [envPhone] : DEFAULT_PHONES;
 export const contact = {
   phones,
   whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP),
-  email: clean(process.env.NEXT_PUBLIC_EMAIL) ?? DEFAULT_EMAIL,
   address: clean(process.env.NEXT_PUBLIC_ADDRESS),
   mapsEmbedUrl: clean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL),
 };
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+0-9]/g, '')}`;
-
-export const mailtoHref = (subject: string, body: string) =>
-  `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 /** Where the "Get a Quote" buttons land. */
 export const QUOTE_HREF = '/contact#reach-us';
@@ -60,10 +55,11 @@ export const social = {
 export const displayAddress =
   contact.address ?? `${site.city}, ${site.region}, India - ${site.postalCode}`;
 
-/** Google Maps embed: the configured URL, or a keyless search embed for the address. */
+/** The factory's pin, shared by the owner. */
+const LOCATION = '13.196423,79.074525';
+export const DIRECTIONS_URL = 'https://maps.app.goo.gl/j286XY267cLJ1dWu6';
 export const mapsEmbedUrl =
-  contact.mapsEmbedUrl ??
-  `https://www.google.com/maps?q=${encodeURIComponent(displayAddress)}&output=embed`;
+  contact.mapsEmbedUrl ?? `https://www.google.com/maps?q=${LOCATION}&z=17&output=embed`;
 
 export function whatsappUrl(message: string) {
   if (!contact.whatsapp) return undefined;

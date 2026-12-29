@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {
   Phone,
-  Mail,
   MapPin,
   Facebook,
   Instagram,
@@ -33,7 +32,7 @@ const footerLinks = {
 };
 
 export default function Footer() {
-  const { phones, email } = contact;
+  const { phones } = contact;
   const socialLinks = [
     { icon: Facebook, href: social.facebook, label: 'Facebook' },
     { icon: Instagram, href: social.instagram, label: 'Instagram' },
@@ -91,12 +90,6 @@ export default function Footer() {
                   {phone}
                 </a>
               ))}
-              {email && (
-                <a href={`mailto:${email}`} className="flex items-center gap-3 text-neutral-400 hover:text-secondary-400 transition-colors">
-                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  {email}
-                </a>
-              )}
               <div className="flex items-start gap-3 text-neutral-400">
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 {displayAddress}
