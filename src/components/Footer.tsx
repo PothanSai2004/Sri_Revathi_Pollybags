@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {
   Phone,
-  Mail,
   MapPin,
   Facebook,
   Instagram,
@@ -10,7 +9,7 @@ import {
   ArrowUpRight,
   ChevronRight,
 } from 'lucide-react';
-import { contact, social, displayAddress, site } from '@/lib/site';
+import { contact, social, displayAddress, site, telHref } from '@/lib/site';
 
 const footerLinks = {
   company: [
@@ -33,7 +32,7 @@ const footerLinks = {
 };
 
 export default function Footer() {
-  const { phone, email } = contact;
+  const { phones } = contact;
   const socialLinks = [
     { icon: Facebook, href: social.facebook, label: 'Facebook' },
     { icon: Instagram, href: social.instagram, label: 'Instagram' },
@@ -59,7 +58,7 @@ export default function Footer() {
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-secondary-500/30 shrink-0"
             >
-              Request a Quote
+              Contact Us
               <ArrowUpRight className="w-5 h-5" />
             </Link>
           </div>
@@ -85,18 +84,12 @@ export default function Footer() {
               while creating sustainable employment opportunities for women.
             </p>
             <div className="space-y-3 text-sm">
-              {phone && (
-                <a href={`tel:${phone}`} className="flex items-center gap-3 text-neutral-400 hover:text-secondary-400 transition-colors">
+              {phones.map((phone) => (
+                <a key={phone} href={telHref(phone)} className="flex items-center gap-3 text-neutral-400 hover:text-secondary-400 transition-colors">
                   <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                   {phone}
                 </a>
-              )}
-              {email && (
-                <a href={`mailto:${email}`} className="flex items-center gap-3 text-neutral-400 hover:text-secondary-400 transition-colors">
-                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  {email}
-                </a>
-              )}
+              ))}
               <div className="flex items-start gap-3 text-neutral-400">
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 {displayAddress}

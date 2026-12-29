@@ -44,7 +44,7 @@ export default function AboutPage() {
       />
 
       {/* ===== COMPANY STORY ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <ScrollReveal direction="right">
@@ -104,7 +104,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== VISION & MISSION ===== */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-14 md:py-28 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Purpose"
@@ -143,7 +143,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== FOUNDER ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <ScrollReveal direction="right" className="order-2 lg:order-1">
@@ -197,7 +197,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== JOURNEY TIMELINE ===== */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-14 md:py-28 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Our Journey"
@@ -231,7 +231,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== WOMEN EMPOWERMENT (Detailed) ===== */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-14 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Social Impact"
@@ -290,7 +290,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== SUSTAINABILITY ===== */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white">
+      <section className="py-14 md:py-28 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             subtitle="Environmental Commitment"

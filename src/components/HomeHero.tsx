@@ -29,7 +29,7 @@ export default function HomeHero() {
           <div className="absolute bottom-1/4 left-1/4 w-72 h-72 bg-primary-400/5 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 md:py-32">
           <div className="max-w-4xl">
             {/* Badge */}
             <motion.div
@@ -61,7 +61,7 @@ export default function HomeHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-lg md:text-xl text-white/60 max-w-2xl mb-10 leading-relaxed"
+              className="text-lg md:text-xl text-white/60 max-w-2xl mb-8 md:mb-10 leading-relaxed"
             >
               Manufacturing premium polypropylene woven bags and customized packaging solutions
               while creating sustainable employment opportunities for women and supporting
@@ -73,18 +73,18 @@ export default function HomeHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="flex flex-wrap gap-4"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4"
             >
               <Link
                 href="/contact"
-                className="magnetic-btn inline-flex items-center gap-2 px-8 py-4 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold rounded-full transition-all duration-300 shadow-lg shadow-secondary-500/30 hover:shadow-xl hover:shadow-secondary-500/40"
+                className="magnetic-btn inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold rounded-full transition-all duration-300 shadow-lg shadow-secondary-500/30 hover:shadow-xl hover:shadow-secondary-500/40"
               >
-                Request a Quote
+                Contact Us
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-full border border-white/20 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-full border border-white/20 transition-all duration-300"
               >
                 Explore Products
                 <ChevronRight className="w-5 h-5" />
@@ -96,7 +96,7 @@ export default function HomeHero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.5 }}
-              className="flex flex-wrap items-center gap-6 mt-14 pt-8 border-t border-white/10"
+              className="grid grid-cols-3 sm:flex sm:flex-wrap items-start gap-3 sm:gap-6 mt-10 md:mt-14 pt-6 md:pt-8 border-t border-white/10"
             >
               {[
                 { value: `${stats.dailyCapacity.toLocaleString('en-IN')}+`, label: 'Bags Daily' },
@@ -117,7 +117,7 @@ export default function HomeHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2"
           aria-hidden="true"
         >
           <motion.div

@@ -5,18 +5,21 @@ import { SUBJECTS, validateContact, type ContactPayload, type SubjectKey } from 
  * Contact form endpoint.
  *
  * Delivery uses Resend's HTTP API (https://resend.com) — no extra npm package needed.
- * Configure in .env.local (server-only, NOT NEXT_PUBLIC):
- *   RESEND_API_KEY=re_...
- *   CONTACT_TO_EMAIL=owner@yourdomain.com
- *   CONTACT_FROM_EMAIL="Website <website@yourdomain.com>"   (a sender on a domain verified in Resend)
+ * Set RESEND_API_KEY as a server-only secret (.env.local locally, a Worker secret on Cloudflare).
+ * Optional overrides:
+ *   CONTACT_TO_EMAIL    defaults to the owner's address below
+ *   CONTACT_FROM_EMAIL  a sender on a domain verified in Resend; needed to deliver to other addresses
  *
  * If not configured:
  *   - development: the message is logged to the server console and the UI says so.
- *   - production:  503, and the UI tells the visitor to use phone/WhatsApp/email instead.
+ *   - production:  503, and the UI tells the visitor to call instead.
  * The visitor is never told a message was sent when it wasn't.
  */
 
 export const runtime = 'nodejs';
+
+// Where enquiries are delivered. Kept on the server so it is never shown on the site.
+const DEFAULT_EMAIL = 'pothansaithummala@gmail.com';
 
 // Basic in-memory rate limit: 5 submissions per IP per 10 minutes.
 // (Per server instance; use a shared store such as Upstash/Redis if you run several instances.)
@@ -69,15 +72,16 @@ export async function POST(request: Request) {
   };
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL || DEFAULT_EMAIL;
+  // Resend's test sender: delivers only to the address that owns the Resend account.
+  const from = process.env.CONTACT_FROM_EMAIL || 'Sri Revathi Website <onboarding@resend.dev>';
 
-  if (!apiKey || !to || !from) {
+  if (!apiKey) {
     if (process.env.NODE_ENV !== 'production') {
       console.info('[contact] Email delivery not configured — message logged only:\n', data);
       return NextResponse.json({ ok: true, delivered: false });
     }
-    console.error('[contact] RESEND_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL not set; message not delivered.');
+    console.error('[contact] RESEND_API_KEY not set; message not delivered.');
     return NextResponse.json(
       { ok: false, error: 'Our contact form is temporarily unavailable.' },
       { status: 503 },

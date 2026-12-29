@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MessageCircle, CheckCircle2, Loader2, AlertCircle, Info } from 'lucide-react';
-import { contact, whatsappUrl } from '@/lib/site';
+import { contact, telHref, whatsappUrl } from '@/lib/site';
 import { LIMITS, SUBJECTS, validateContact, type FieldErrors } from '@/lib/contact-schema';
 
 type Status =
@@ -246,7 +246,7 @@ export default function ContactForm() {
           >
             <Info className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
             Dev mode: the form works, but email delivery isn&apos;t configured, so the message was printed in the
-            server terminal instead of being emailed. Set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL
+            server terminal instead of being emailed. Set RESEND_API_KEY
             in .env.local to send real emails.
           </motion.div>
         )}
@@ -258,23 +258,8 @@ export default function ContactForm() {
           >
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              {status.message}
-              {(wa || contact.phone || contact.email) && (
-                <>
-                  {' '}You can also reach us directly
-                  {contact.phone && (
-                    <>
-                      {' '}by phone at <a className="underline" href={`tel:${contact.phone}`}>{contact.phone}</a>
-                    </>
-                  )}
-                  {contact.email && (
-                    <>
-                      {' '}or email <a className="underline" href={`mailto:${contact.email}`}>{contact.email}</a>
-                    </>
-                  )}
-                  {wa && <> or on WhatsApp</>}.
-                </>
-              )}
+              {status.message} You can also call us on{' '}
+              <a className="underline" href={telHref(contact.phones[0])}>{contact.phones[0]}</a>.
             </span>
           </motion.div>
         )}
