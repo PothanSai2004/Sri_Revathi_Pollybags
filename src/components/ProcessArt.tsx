@@ -41,8 +41,8 @@ function Print() {
     <g>
       <rect x={-20} y={14} width={40} height={6} fill={ORANGE} />
       <circle cy={-3} r={11} fill={BLUE} />
-      <text y={1} textAnchor="middle" fontSize={11} fontWeight={700} fill="#fff" stroke="none">
-        SR
+      <text y={2.5} textAnchor="middle" fontSize={7} fontWeight={700} fill="#fff" stroke="none">
+        SRPB
       </text>
     </g>
   );

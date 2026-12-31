@@ -72,7 +72,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-600 to-secondary-500 flex items-center justify-center">
-                <span className="text-white font-bold text-xl font-heading">SR</span>
+                <span className="text-white font-bold text-sm font-heading">SRPB</span>
               </div>
               <div>
                 <div className="font-heading font-bold text-lg">Sri Revathi Pollybags</div>
