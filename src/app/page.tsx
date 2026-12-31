@@ -91,8 +91,8 @@ export default function HomePage() {
               <div className="relative">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                   <Image
-                    src="/images/about-company.webp"
-                    alt="Sri Revathi Pollybags Company"
+                    src="/images/gallery-factory.webp"
+                    alt="PP woven bag production floor"
                     width={1024}
                     height={1024}
                     className="w-full h-auto object-cover"
