@@ -10,8 +10,6 @@ import {
   Factory,
   Package,
   PackageCheck,
-  Pause,
-  Play,
   Printer,
   Scissors,
   Truck,
@@ -171,7 +169,6 @@ export default function ProcessFlow() {
   const [track, setTrack] = useState<Track | null>(null);
   const [reached, setReached] = useState(-1);
   const [stage, setStage] = useState(0);
-  const [paused, setPaused] = useState(false);
   const inView = useInView(rootRef);
   const reducedMotion = useReducedMotion();
 
@@ -232,7 +229,7 @@ export default function ProcessFlow() {
       draw(track, distance, Math.max(0, passed));
       return;
     }
-    if (!paused) elapsed.current += Math.min(delta, 100) / 1000;
+    elapsed.current += Math.min(delta, 100) / 1000;
     const position = positionAt(track, elapsed.current);
     if (position.done) elapsed.current = 0;
     draw(track, position.distance, position.stage);
@@ -405,18 +402,6 @@ export default function ProcessFlow() {
         </svg>
       </div>
 
-      {track?.winding && !reducedMotion && (
-        <div className="mt-6 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
-          >
-            {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-            {paused ? 'Play animation' : 'Pause animation'}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

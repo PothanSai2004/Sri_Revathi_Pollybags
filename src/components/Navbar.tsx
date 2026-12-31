@@ -97,7 +97,7 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
               <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-primary-900 to-secondary-500 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-                <span className="text-white font-bold text-lg md:text-xl font-heading">SR</span>
+                <span className="text-white font-bold text-xs md:text-sm font-heading">SRPB</span>
               </div>
               <div className="hidden min-[360px]:block">
                 <div className={`font-heading font-bold text-sm sm:text-base md:text-lg leading-tight whitespace-nowrap transition-colors duration-300 ${
@@ -199,7 +199,7 @@ export default function Navbar() {
                 <div className="flex items-center justify-between mb-10">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-900 to-secondary-500 flex items-center justify-center">
-                      <span className="text-white font-bold font-heading">SR</span>
+                      <span className="text-white font-bold text-xs font-heading">SRPB</span>
                     </div>
                     <div>
                       <div className="font-heading font-bold text-primary-900">Sri Revathi</div>
